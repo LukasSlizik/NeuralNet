@@ -254,3 +254,11 @@ At the **end** of each session, update the Progress log: date, what was done, mi
 - Calibration quiz done (results in "Learner profile").
 - Main gap: chain rule. Secondary: convexity reasoning for the forward-difference error.
 - **Next step:** create `stage0_python/` and start the Python warm-up.
+
+### Session 1 (2026-12-17)
+- Recall question on forward-difference overshoot: the learner now reasons from the *slope changing* (x² has increasing slope, so it overshoots; √x has decreasing slope, so it undershoots), not from "the function is growing". Verified numerically: (√5 − 2)/1 ≈ 0.236 < f'(4) = 0.25. Learner filled in the rule convex → overshoot, concave → undershoot. Overshoot/undershoot had to be defined first (estimate above/below the true derivative; secant vs. tangent slope). **Convexity misconception: mostly resolved**, to be confirmed in stage 1 exercise 5.
+- Created `stage0_python/`: README, `Vec2` (exercise + 18 tests), closures (exercise + 6 tests), `linspace` + plot (exercise + 5 tests). matplotlib 3.11.2 installed (NumPy came along as a dependency; reminded the learner that it's off-limits).
+- Task 1 in progress: `__init__` and `__repr__` done (3/18 tests pass).
+- Python points covered: `__init__` vs. C# constructor (initializer, explicit `self`, no overloading, attributes created by assignment); `x = x` vs. `self.x = x` (learner got it; missing attributes only fail at read time); using the REPL and the import cache; a function without `return` returns `None` (learner first *printed* inside `__repr__` instead of returning a string; fixed).
+- Glossary items ticked: none yet.
+- **Next step:** task 1 step 2 (`__add__`, including the number case), then the open prediction for step 3: what does `5 + Vec2(1, 2)` do with only `__add__` defined?

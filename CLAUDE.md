@@ -262,3 +262,16 @@ At the **end** of each session, update the Progress log: date, what was done, mi
 - Python points covered: `__init__` vs. C# constructor (initializer, explicit `self`, no overloading, attributes created by assignment); `x = x` vs. `self.x = x` (learner got it; missing attributes only fail at read time); using the REPL and the import cache; a function without `return` returns `None` (learner first *printed* inside `__repr__` instead of returning a string; fixed).
 - Glossary items ticked: none yet.
 - **Next step:** task 1 step 2 (`__add__`, including the number case), then the open prediction for step 3: what does `5 + Vec2(1, 2)` do with only `__add__` defined?
+
+### Session 2 (2026-12-23)
+- Recall question (what does a method that prints instead of returning give back?) was asked but **not answered**. Ask it again.
+- **Task 1 (`Vec2`) done: 18/18 tests pass.** Final design: only `__add__` and `__mul__` touch `.x`/`.y`; `__radd__` = `self + other`, `__rmul__` = `self * scalar`, `__neg__` = `self * -1`, `__sub__` = `self + (-other)`, `__rsub__` = `-self + other`. Pointed out that stage 2's `Value` will use the same delegation structure.
+- Python points covered: `isinstance` (≙ C# `is`); the reflected-operator protocol; delegation instead of duplicating code; what a dunder method is (table compared with C# operators, `ToString`, `IEnumerable`, `IDisposable`; single underscore = "private" by convention only).
+- Misconceptions:
+  - The learner predicted that `5 + Vec2(1, 2)` without `__radd__` raises a "NotImplemented exception" because `int` has no `__add__`. Corrected: `int.__add__` exists and *returns* the `NotImplemented` value; Python then tries `Vec2.__radd__`, and if that's missing it raises `TypeError`. Contrasted `NotImplemented` (returned value) with `NotImplementedError` (raised exception). **Resolved.**
+  - `__rsub__` written as `other - self` → RecursionError. The learner fixed it after tracing the protocol. Next attempt `-(self + other)` had a sign error (−11, −12); fixed with `-self + other`. **Resolved.**
+  - Correctly answered that `__rsub__` can't reuse its operands in the same order because subtraction isn't commutative, and that `sum` starts with `0 + first`.
+  - Trace of `2 * Vec2(1, 1) - Vec2(0, 3) + 1`: the learner used `__add__` instead of `__mul__` for `2 * v` and missed the nested calls inside `__sub__` (`__neg__` → `__mul__` → `__add__`). The full 8-call trace was shown. **Partially resolved.** Re-check nested delegation when building the graph in stage 2.
+- Housekeeping: added `.gitignore` for `__pycache__/`; removed the tracked `.pyc` files from git.
+- Glossary items ticked: none (stage 0 has no glossary terms).
+- **Next step:** recall question, then **task 2 (closures)** in `exercise_closures.py`. Start with the late-binding prediction from the README. Stage 0 check questions are still open: "Why is `__radd__` needed?" (mostly answered this session, so get a short answer in the learner's own words) and "What does a closure capture: the value or the variable?"

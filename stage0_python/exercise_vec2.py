@@ -1,13 +1,8 @@
 """Stage 0, task 1: a 2D vector with operator overloading.
-
-Implement every method marked TODO. Run `python test_vec2.py` to check your work.
 """
-
 
 class Vec2:
     def __init__(self, x, y):
-        print("__init__", self, x, y)
-
         self.x = x
         self.y = y 
 

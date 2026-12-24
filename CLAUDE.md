@@ -275,3 +275,15 @@ At the **end** of each session, update the Progress log: date, what was done, mi
 - Housekeeping: added `.gitignore` for `__pycache__/`; removed the tracked `.pyc` files from git.
 - Glossary items ticked: none (stage 0 has no glossary terms).
 - **Next step:** recall question, then **task 2 (closures)** in `exercise_closures.py`. Start with the late-binding prediction from the README. Stage 0 check questions are still open: "Why is `__radd__` needed?" (mostly answered this session, so get a short answer in the learner's own words) and "What does a closure capture: the value or the variable?"
+
+### Session 3 (2026-12-24)
+- Recall question (a method that prints instead of returning): the learner answered "an equivalent of C#'s `void`". Corrected: Python has no `void`; every function returns a value, implicitly `None` (closer to `null`). `repr()` then raises `TypeError: __repr__ returned non-string`. **Resolved** (explained, not yet restated by the learner).
+- **Task 2 (closures) done: 6/6 tests pass.**
+  - Needed it explained where `x` comes from (the parameter supplied later by the caller, vs. `i` captured from the loop). Used a `make_adder` example and `List<Func<int,int>>` as the C# type.
+  - Late binding: predicted `[0, 10, 20]`, got `[20, 20, 20]`. Then reasoned correctly that the lambda reads `i` when it's called and captures the *variable*, not the value. **Check question 2 answered.**
+  - Fix attempt `a = i` inside the loop failed. Explained that Python has no block scope (only function calls create scopes), unlike C#, where this works. Solved with Route A (`i=i` default argument) after a level-3 hint. Route B (factory function) was shown in chat at the learner's request; the learner didn't write it.
+  - `make_counter` prediction: correctly said that the inner assignment makes `count` local and shadows the outer one, but wrongly assumed an uninitialized local defaults to 0. Corrected: `UnboundLocalError` (compared with C# CS0165). **Resolved by explanation**, to be confirmed with Q5.
+  - `make_counter` bugs: `return next_value()` instead of `return next_value` (TypeError: 'int' object is not callable) and `i += i + 1`. Fixed both after guiding questions, but said "I do not get it". Explained with a trace table and the C# compiler-generated closure class. **Understanding not yet confirmed.**
+- Created `stage0_python/QUESTIONS_closures.md` (8 questions plus the open README check questions 1 and 3), at the learner's request, to test understanding next session. Expected answers: Q2 → 2; Q3 → [10, 10, 10]; Q5 → UnboundLocalError, fix with `nonlocal total`; Q6 → `c1()` returns a new counter function, no error; Q8 → `fs[1](10, 5)` = 50, which the factory version prevents.
+- Glossary items ticked: none (stage 0 has no glossary terms).
+- **Next step:** go through `QUESTIONS_closures.md` one question at a time (Q1 = the open two-counters question). Focus on Q1, Q5 and Q6, since the counter didn't click yet. Then task 3 (`linspace` + plot), then close stage 0.

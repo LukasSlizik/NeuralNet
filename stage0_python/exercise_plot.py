@@ -11,9 +11,9 @@ def linspace(start, stop, n):
     linspace(-3, 3, 7) -> [-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0]
     Assume n >= 2.
     """
-    # TODO
-    raise NotImplementedError
-
+    xs = []
+    step = (stop - start) / (n - 1)
+    return [xs.append(start + k * step) for k in range(n)]
 
 def plot_square():
     """Plot f(x) = x**2 for x in [-3, 3], with axis labels and a title.
